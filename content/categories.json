@@ -1,0 +1,47 @@
+[
+  {
+    "key": "face",
+    "name": "מוצרי טיפוח לפנים",
+    "image": "/images/cat-face.webp"
+  },
+  {
+    "key": "body",
+    "name": "מוצרי טיפוח לגוף",
+    "image": "/images/cat-body.webp"
+  },
+  {
+    "key": "hair",
+    "name": "מוצרי טיפוח לשיער",
+    "image": "/images/cat-hair.webp"
+  },
+  {
+    "key": "first-aid",
+    "name": "מוצרי עזרה ראשונה",
+    "image": "/images/cat-firstaid.webp"
+  },
+  {
+    "key": "baby",
+    "name": "מוצרים היפואלרגניים לתינוקות",
+    "image": "/images/cat-baby.webp"
+  },
+  {
+    "key": "kits",
+    "name": "קיטים במבצע",
+    "image": "/images/cat-kits.webp"
+  },
+  {
+    "key": "leaves",
+    "name": "עלים טריים",
+    "image": "/images/cat-leaves.webp"
+  },
+  {
+    "key": "best-sellers",
+    "name": "Best Sellers",
+    "image": "/images/cat-bestsellers.webp"
+  },
+  {
+    "key": "all",
+    "name": "כל המוצרים",
+    "image": "/images/cat-all.webp"
+  }
+]

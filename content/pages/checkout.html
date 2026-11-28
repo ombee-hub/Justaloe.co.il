@@ -1,0 +1,36 @@
+<!--
+title: השלמת הזמנה
+description: השלמת הזמנה ממוצרי JUST ALOE.
+nav: shop
+-->
+<section class="page-hero" style="padding-bottom:32px">
+  <div class="container">
+    <h1>השלמת הזמנה</h1>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container checkout">
+    <form class="form" data-form="checkout" novalidate>
+      <h2 class="full h3" style="margin:0">פרטי המזמין/ה</h2>
+      <div class="field"><label for="o-name">שם מלא *</label><input id="o-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="o-phone">טלפון *</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" dir="ltr"></div>
+      <div class="field full"><label for="o-email">אימייל *</label><input id="o-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+
+      <h2 class="full h3" style="margin:12px 0 0">אופן קבלה</h2>
+      <div class="full filters">
+        <label class="chip" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="delivery" value="shipping" checked> משלוח עד הבית</label>
+        <label class="chip" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="delivery" value="pickup"> איסוף עצמי מבית האלוורה</label>
+      </div>
+      <div class="field full" data-address><label for="o-street">רחוב ומספר בית *</label><input id="o-street" name="street" data-req="1" autocomplete="street-address"></div>
+      <div class="field" data-address><label for="o-city">עיר / יישוב *</label><input id="o-city" name="city" data-req="1" autocomplete="address-level2"></div>
+      <div class="field" data-address><label for="o-zip">מיקוד</label><input id="o-zip" name="zip" autocomplete="postal-code" dir="ltr"></div>
+      <div class="field full"><label for="o-notes">הערות להזמנה</label><textarea id="o-notes" name="notes" style="min-height:100px"></textarea></div>
+
+      <div class="full"><button class="btn btn--primary btn--block" type="submit">{{icon:whatsapp}} שליחת ההזמנה</button></div>
+      <p class="form__note full">ההזמנה תישלח אלינו בוואטסאפ, ונחזור אליכם לאישור ולתשלום מאובטח. ניתן גם להזמין בטלפון <a href="tel:1700705007">{{phone-orders}}</a>. בשליחת ההזמנה אתם מאשרים את <a href="/terms.html" style="text-decoration:underline">תנאי השימוש</a>.</p>
+      <div class="form__success" role="status">ההזמנה נפתחה בוואטסאפ — שלחו את ההודעה ונחזור אליכם בהקדם. תודה! 🌿</div>
+    </form>
+    <aside class="summary" data-checkout-summary aria-live="polite"></aside>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<!--
+title: חנות מוצרים
+description: חנות מוצרי האלוורה של JUST ALOE — טיפוח לפנים, לגוף ולשיער, עזרה ראשונה, מוצרים היפואלרגניים לתינוקות, קיטים ועלי אלוורה טריים. במחירי מפעל, ישירות מהמטע.
+nav: shop
+image: /images/cat-all.webp
+-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">מחירי מפעל · ישירות מהמטע</span>
+    <h1>חנות המוצרים</h1>
+    <p class="lead">מוצרים טבעיים מצמח האלוורה לבריאות וטיפוח העור — המחירים באתר זהים למחירים בבית האלוורה בעין יהב.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="shop-bar">
+      <div class="filters" role="toolbar" aria-label="סינון לפי קטגוריה">{{shop-filters}}</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <span class="shop-count" data-shop-count aria-live="polite"></span>
+        <label class="sort"><span class="sr-only">מיון</span>
+          <select data-sort>
+            <option value="default">מיון: מומלץ</option>
+            <option value="price-asc">מחיר: מהנמוך לגבוה</option>
+            <option value="price-desc">מחיר: מהגבוה לנמוך</option>
+            <option value="name">שם: א׳–ת׳</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="products-grid" data-shop-grid>
+      {{all-products}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="banner reveal" style="min-height:360px">
+      <img src="/images/visit-6.webp" alt="" loading="lazy">
+      <div class="banner__content">
+        <span class="eyebrow" style="color:var(--bloom)">משלוחים</span>
+        <h2 class="h2">ישירות מבית האלוורה בערבה — עד הדלת שלכם</h2>
+        <p>משלוח תוך 3–5 ימי עסקים, {{shipping-cost}} לכל הארץ, וחינם בקנייה מעל {{free-shipping}}.</p>
+        <a class="btn btn--bloom" href="/shipping.html">מדיניות המשלוחים</a>
+      </div>
+    </div>
+  </div>
+</section>
