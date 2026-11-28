@@ -2,7 +2,7 @@
 /**
  * JUST ALOE® — static site builder (no dependencies)
  *
- *   node build.js
+ *   node js/build.js
  *
  * Reads:  *.html at the root     (the pages themselves — edit them directly)
  *         json/*.json      (products, categories, blog posts)
@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, '..'); // the site root (this file lives in js/)
 const SITE_URL = 'https://justaloe.co.il';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
