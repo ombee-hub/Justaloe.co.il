@@ -4,8 +4,8 @@
  *
  *   node build.js
  *
- * Reads:  content/pages/*.html   (page bodies, with a meta comment on the first line)
- *         content/*.json      (products, categories, blog posts)
+ * Reads:  *.html at the root     (the pages themselves — edit them directly)
+ *         json/*.json      (products, categories, blog posts)
  * Writes: *.html at the project root, products/*.html, blog/*.html,
  *         js/catalog.js, sitemap.xml
  *
@@ -21,9 +21,9 @@ const SITE_URL = 'https://justaloe.co.il';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 
-const products = json('content/products.json');
-const categories = json('content/categories.json');
-const posts = json('content/posts.json').sort((a, b) => b.date.localeCompare(a.date));
+const products = json('json/products.json');
+const categories = json('json/categories.json');
+const posts = json('json/posts.json').sort((a, b) => b.date.localeCompare(a.date));
 
 const BUSINESS = {
   phone: '052-3666018',
@@ -76,7 +76,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const money = (n) => `${Number(n).toLocaleString('he-IL')} ₪`;
 const catName = (key) => (categories.find((c) => c.key === key) || {}).name || '';
 const primaryCat = (p) => p.categories.find((c) => c !== 'best-sellers' && c !== 'all') || p.categories[0];
-const brandify = (html) => html.replace(/®\s*JUST ALOE|JUST ALOE\s*®/g, '<span class="brand">JUST ALOE®</span>');
+// Wraps the brand name for styling; skips names that are already wrapped (safe to run on every build)
+const brandify = (html) => html.replace(/(?<!<span class="brand">)(®\s*JUST ALOE|JUST ALOE\s*®)/g, '<span class="brand">JUST ALOE®</span>');
 const formatDate = (d) => new Date(d).toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
 
 function productCard(p) {
@@ -332,7 +333,6 @@ const blocks = {
   'shop-filters': () => [{ key: 'all', name: 'הכל' }, ...categories.filter((c) => c.key !== 'all')].map((c) => `<button class="chip${c.key === 'all' ? ' is-active' : ''}" type="button" data-filter="${c.key}">${esc(c.name)}</button>`).join(''),
   'video-house': () => videoBlock('061SEk1KA38', '/images/aloe-rows.webp', 'הכירו את בית האלוורה'),
   'video-story': () => videoBlock('I7Sqs7XnDLM', '/images/shula.webp', 'הסיפור של שולה והאלוורה'),
-  terms: () => read('content/terms.html'),
   phone: () => BUSINESS.phone,
   'phone-intl': () => BUSINESS.phoneIntl,
   'phone-orders': () => BUSINESS.phoneOrders,
@@ -345,22 +345,33 @@ const blocks = {
 };
 const ICON_TOKENS = Object.fromEntries(Object.entries(ICON).map(([k, v]) => [`icon:${k}`, () => v]));
 
+// Blocks that are refreshed on every build. In the pages they sit between
+// <!--block:name--> and <!--/block:name--> — don't edit inside those markers.
+const DYNAMIC = new Set(['best-sellers', 'all-products', 'categories', 'testimonials', 'ugc', 'contact', 'contact-sand', 'latest-posts', 'shop-filters', 'video-house', 'video-story']);
+const mark = (key) => `<!--block:${key}-->${brandify(blocks[key]())}<!--/block:${key}-->`;
+
 function render(tpl) {
   return tpl.replace(/\{\{\s*([\w:-]+)\s*\}\}/g, (m, key) => {
+    if (DYNAMIC.has(key)) return mark(key);
     const fn = blocks[key] || ICON_TOKENS[key];
     if (!fn) throw new Error(`Unknown block {{${key}}}`);
     return fn();
   });
 }
 
-// 1. Static pages from content/pages
-for (const file of fs.readdirSync(path.join(ROOT, 'content/pages'))) {
-  if (!file.endsWith('.html')) continue;
-  const raw = read(`content/pages/${file}`);
-  const metaMatch = raw.match(/^<!--([\s\S]*?)-->/);
-  const meta = {};
-  if (metaMatch) metaMatch[1].split('\n').forEach((l) => { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
-  const body = brandify(render(raw.replace(/^<!--[\s\S]*?-->\s*/, '')));
+// 1. Static pages — edited directly in the root *.html files.
+//    Each page keeps its settings in a "<!-- page: {...} -->" line at the top of <main>;
+//    the build refreshes the shared header/footer and the marked blocks, and leaves the rest as is.
+const PAGE_META_RE = /<!-- page: (\{[^\n]*?\}) -->/;
+const pageFiles = new Set(fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && PAGE_META_RE.test(read(f))));
+for (const file of pageFiles) {
+  const raw = read(file);
+  const m = raw.match(PAGE_META_RE);
+  const meta = JSON.parse(m[1]);
+  let body = raw.slice(m.index + m[0].length, raw.lastIndexOf('</main>')).trim();
+  body = body.replace(/<!--block:([\w-]+)-->[\s\S]*?<!--\/block:\1-->/g, (mm, key) => mark(key));
+  const pageMeta = { title: meta.title || '', description: meta.description || '', nav: meta.nav || '', image: meta.image || '' };
+  body = `<!-- page: ${JSON.stringify(pageMeta)} -->\n${body}`;
   write(file, layout({ title: meta.title, description: meta.description, active: meta.nav, body, depth: 0, image: meta.image,
     schema: file === 'index.html' ? {
       '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'JUST ALOE®', url: SITE_URL, telephone: BUSINESS.phoneIntl, email: BUSINESS.email,
