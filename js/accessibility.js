@@ -197,7 +197,7 @@ html.a11y-textAlign body>:not(.ombee-a11y-root) *{text-align:right!important}
   </button>
   <div class="ombee-a11y-bottom">
     <a href="${JA_BASE}accessibility-statement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>הצהרת נגישות</a>
-    <a href="${JA_BASE}privacy-policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>מדיניות פרטיות</a>
+    <a href="${JA_BASE}policy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>מדיניות פרטיות</a>
   </div>
 </div>`;
 
@@ -359,7 +359,7 @@ html.a11y-textAlign body>:not(.ombee-a11y-root) *{text-align:right!important}
     <svg class="ombee-cookie-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4A28 28 0 1 0 60 32A7 7 0 0 1 51 23A7 7 0 0 1 42 13A7 7 0 0 1 32 4Z" fill="#E3A857" stroke="#B87632" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 40a20 20 0 0 0 22 14" fill="none" stroke="#F2C98A" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="22" cy="21" r="3.4" fill="#6B3B1E"/><circle cx="17" cy="35" r="3" fill="#6B3B1E"/><circle cx="31" cy="31" r="3.6" fill="#6B3B1E"/><circle cx="41" cy="44" r="3.2" fill="#6B3B1E"/><circle cx="27" cy="47" r="2.6" fill="#6B3B1E"/><circle cx="47" cy="34" r="2.4" fill="#6B3B1E"/><circle cx="56" cy="15" r="1.8" fill="#E3A857"/><circle cx="50" cy="8" r="1.3" fill="#E3A857"/></svg>
     <div class="ombee-cookie-text">
       אתר זה משתמש בעוגיות (Cookies) כדי לשפר את חוויית הגלישה שלך.
-      לפרטים נוספים ניתן לעיין ב<a href="${JA_BASE}privacy-policy.html">מדיניות הפרטיות</a>.
+      לפרטים נוספים ניתן לעיין ב<a href="${JA_BASE}policy.html">מדיניות הפרטיות</a>.
     </div>
     <div class="ombee-cookie-actions">
       <button class="ombee-cookie-accept">מאשר/ת</button>
